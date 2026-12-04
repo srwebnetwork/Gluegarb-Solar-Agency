@@ -1,0 +1,6 @@
+{
+  "name": "Northline Architecture",
+  "description": "Multi-page HTML website for Northline Architecture, a contemporary residential, civic, and adaptive reuse design practice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
