@@ -1,3 +1,10 @@
+import heroSolarHouseImg from './assets/images/hero_solar_house_1796410008410.jpg';
+import serviceResidentialSolarImg from './assets/images/service_residential_solar_1796410008794.jpg';
+import serviceCommercialSolarImg from './assets/images/service_commercial_solar_1796410007971.jpg';
+import serviceSolarEpcImg from './assets/images/service_solar_epc_1796410008373.jpg';
+import serviceSolarBatteryImg from './assets/images/service_solar_battery_1796410009194.jpg';
+import aboutSolarFieldImg from './assets/images/about_solar_field_1796410008934.jpg';
+
 interface ProjectDetail {
   id: string;
   title: string;
@@ -229,7 +236,7 @@ const WALKTHROUGH_STAGES: WalkthroughStage[] = [
     subtitle: 'Our Rasulgarh engineers inspect roof strength, tilt angle, and shading using digital sun-path mapping.',
     highlight: 'Same-Day Layout & Generation Report',
     badge: 'DAY 1 · ZERO SURVEY COST',
-    image: '/src/assets/images/hero_solar_house_1796410008410.jpg',
+    image: heroSolarHouseImg,
     metricLabel: 'Peak Odisha Irradiance',
     metricValue: '5.4 kWh/m²'
   },
@@ -239,7 +246,7 @@ const WALKTHROUGH_STAGES: WalkthroughStage[] = [
     subtitle: 'Hot-dip galvanized elevated structures anchored with waterproof chemical fasteners & SS316 bolts.',
     highlight: 'Wind-Tunnel Tested for Coastal Odisha',
     badge: 'DAY 2 · STRUCTURAL ERECTION',
-    image: '/src/assets/images/service_residential_solar_1796410008794.jpg',
+    image: serviceResidentialSolarImg,
     metricLabel: 'Wind Load Rating',
     metricValue: '180 km/h'
   },
@@ -249,7 +256,7 @@ const WALKTHROUGH_STAGES: WalkthroughStage[] = [
     subtitle: 'Tier-1 Mono-PERC/TOPCon arrays wired through IP65 AC/DC surge protection, smart inverter & 3-pit earthing.',
     highlight: 'Zero Roof Leakage · Clean Conduit Routing',
     badge: 'DAY 3 · PRECISION WIRING',
-    image: '/src/assets/images/service_solar_battery_1796410009194.jpg',
+    image: serviceSolarBatteryImg,
     metricLabel: 'Inverter Efficiency',
     metricValue: '98.6% MPPT'
   },
@@ -259,7 +266,7 @@ const WALKTHROUGH_STAGES: WalkthroughStage[] = [
     subtitle: 'We coordinate complete DISCOM inspection, CEIG clearance, and bi-directional net-meter commissioning.',
     highlight: 'Surplus Units Exported Back to Grid',
     badge: 'DAY 4–5 · DISCOM APPROVAL',
-    image: '/src/assets/images/service_solar_epc_1796410008373.jpg',
+    image: serviceSolarEpcImg,
     metricLabel: 'Grid Export Credit',
     metricValue: '1:1 Unit Offset'
   },
@@ -269,7 +276,7 @@ const WALKTHROUGH_STAGES: WalkthroughStage[] = [
     subtitle: 'PM Surya Ghar central subsidy credited directly to your bank account while monthly bills drop up to 90%.',
     highlight: '24/7 App Telemetry · Gluegarb Care (+91 6370566678)',
     badge: 'GO LIVE · CLEAN ENERGY',
-    image: '/src/assets/images/about_solar_field_1796410008934.jpg',
+    image: aboutSolarFieldImg,
     metricLabel: 'PM Surya Ghar Grant',
     metricValue: 'Up to ₹78,000'
   }
@@ -903,21 +910,21 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    image: '/src/assets/images/hero_solar_house_1796410008410.jpg',
+    image: heroSolarHouseImg,
     alt: 'Modern solar-powered home bathed in sunshine with rooftop photovoltaic arrays',
     headlineHtml: 'Switch to<br /><span class="text-[#FDE047]">Solar</span> <span class="lg:whitespace-nowrap">Power Today!</span>',
     subtitle: 'Save Electricity Bills, Protect the Planet, and Power Your Tomorrow.',
     skyNote: '<span class="text-[#FDE047]">Bright Future</span><br /><span class="text-white">with Solar <span class="text-[#86EFAC]">Energy</span></span>'
   },
   {
-    image: '/src/assets/images/service_commercial_solar_1796410007971.jpg',
+    image: serviceCommercialSolarImg,
     alt: 'Commercial building powered by clean rooftop solar array',
     headlineHtml: 'Power Business<br />with <span class="text-[#FDE047]">Clean Solar</span>',
     subtitle: 'Cut daytime commercial electricity costs across Odisha with 3.5-year payback.',
     skyNote: '<span class="text-[#FDE047]">Smart Commercial</span><br /><span class="text-white">Solar <span class="text-[#86EFAC]">Returns</span></span>'
   },
   {
-    image: '/src/assets/images/service_solar_epc_1796410008373.jpg',
+    image: serviceSolarEpcImg,
     alt: 'Turnkey solar EPC installation across green landscape',
     headlineHtml: 'Reliable <span class="text-[#FDE047]">EPC</span> &amp;<br />Battery Storage',
     subtitle: 'Turnkey solar engineering, cyclone-safe frames, and 24/7 LFP backup power.',
