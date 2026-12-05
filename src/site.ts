@@ -158,54 +158,6 @@ const TESTIMONIALS: TestimonialItem[] = [
   }
 ];
 
-function initSolarPreloader(): void {
-  const preloader = document.querySelector<HTMLElement>('[data-solar-preloader]');
-  const replayBtns = document.querySelectorAll<HTMLButtonElement>('[data-replay-preloader]');
-  const skipBtn = document.querySelector<HTMLButtonElement>('[data-preloader-skip]');
-
-  if (!preloader) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    preloader.classList.add('is-done');
-    return;
-  }
-
-  let openTimer: number | undefined;
-  let doneTimer: number | undefined;
-
-  const finishPreloader = () => {
-    window.clearTimeout(openTimer);
-    window.clearTimeout(doneTimer);
-    preloader.classList.add('is-opening');
-    doneTimer = window.setTimeout(() => {
-      preloader.classList.add('is-done');
-      document.body.classList.remove('overflow-hidden');
-    }, 680);
-  };
-
-  const runSequence = () => {
-    window.clearTimeout(openTimer);
-    window.clearTimeout(doneTimer);
-    preloader.classList.remove('is-done', 'is-opening');
-    document.body.classList.add('overflow-hidden');
-
-    openTimer = window.setTimeout(() => {
-      preloader.classList.add('is-opening');
-    }, 950);
-
-    doneTimer = window.setTimeout(() => {
-      preloader.classList.add('is-done');
-      document.body.classList.remove('overflow-hidden');
-    }, 1680);
-  };
-
-  runSequence();
-
-  skipBtn?.addEventListener('click', finishPreloader);
-  replayBtns.forEach((btn) => btn.addEventListener('click', runSequence));
-}
-
 function initMobileMenu(): void {
   const toggleBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
   const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
@@ -1319,7 +1271,6 @@ function initBackToTop(): void {
 
 document.addEventListener('DOMContentLoaded', () => {
   initImageFallbacks();
-  initSolarPreloader();
   initHeroSlider();
   initQuotePopupModal();
   initMobileMenu();
