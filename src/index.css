@@ -41,9 +41,126 @@
   }
 }
 
+/* Solar Like Opening Portal Preloader */
+@keyframes solar-ring-spin {
+  from {
+    transform: rotate(0deg) scale(0.95);
+  }
+  to {
+    transform: rotate(180deg) scale(1.06);
+  }
+}
+
+@keyframes solar-core-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes solar-portal-expand {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+@keyframes solar-failsafe-dismiss {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.solar-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #104582 0%, #072245 58%, #04142b 100%);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), visibility 650ms ease;
+  animation: solar-failsafe-dismiss 500ms ease 2600ms forwards;
+}
+
+.solar-preloader-shutter-top,
+.solar-preloader-shutter-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(6, 26, 56, 0.92), rgba(11, 59, 117, 0.72));
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.solar-preloader-shutter-top {
+  top: 0;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.solar-preloader-shutter-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.solar-preloader-aperture {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease;
+}
+
+.solar-preloader-rays {
+  animation: solar-ring-spin 7s linear infinite;
+}
+
+.solar-preloader-core {
+  animation: solar-core-pulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.solar-preloader.is-opening .solar-preloader-shutter-top {
+  transform: translateY(-100%);
+}
+
+.solar-preloader.is-opening .solar-preloader-shutter-bottom {
+  transform: translateY(100%);
+}
+
+.solar-preloader.is-opening .solar-preloader-aperture {
+  animation: solar-portal-expand 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.solar-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .solar-preloader {
+    display: none !important;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

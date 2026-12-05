@@ -23,6 +23,66 @@
     <link rel="stylesheet" href="./src/index.css" />
   </head>
   <body class="bg-canvas text-ink antialiased selection:bg-solar-gold selection:text-navy-deep">
+    <!-- Solar Like Opening Portal Preloader (Fail-safe auto-opens) -->
+    <div
+      data-solar-preloader
+      aria-label="Gluegarb Infotech Solar Portal Opening"
+      class="solar-preloader"
+    >
+      <div class="solar-preloader-shutter-top"></div>
+      <div class="solar-preloader-shutter-bottom"></div>
+
+      <div class="solar-preloader-aperture px-6 text-center">
+        <div class="relative flex items-center justify-center w-44 h-44 sm:w-52 sm:h-52">
+          <!-- Rotating Golden Corona Rays -->
+          <svg
+            viewBox="0 0 200 200"
+            class="solar-preloader-rays absolute inset-0 w-full h-full text-solar-amber"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 8" />
+            <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+            <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="100" y1="6" x2="100" y2="24" />
+              <line x1="100" y1="176" x2="100" y2="194" />
+              <line x1="6" y1="100" x2="24" y2="100" />
+              <line x1="176" y1="100" x2="194" y2="100" />
+              <line x1="33" y1="33" x2="46" y2="46" />
+              <line x1="154" y1="154" x2="167" y2="167" />
+              <line x1="167" y1="33" x2="154" y2="46" />
+              <line x1="46" y1="154" x2="33" y2="167" />
+            </g>
+          </svg>
+
+          <!-- Radiant Central Solar Core + Panel -->
+          <div class="solar-preloader-core relative w-28 h-28 rounded-full bg-gradient-to-br from-amber-300 via-solar-gold to-orange-500 shadow-[0_0_65px_rgba(251,191,36,0.65)] flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 text-navy-deep" fill="none" aria-hidden="true">
+              <polygon points="10,48 22,20 54,20 42,48" fill="#082F5E" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="16" y1="34" x2="48" y2="34" stroke="#93C5FD" stroke-width="1.5" />
+              <line x1="32" y1="20" x2="21" y2="48" stroke="#93C5FD" stroke-width="1.5" />
+              <line x1="43" y1="20" x2="32" y2="48" stroke="#93C5FD" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mt-5">
+          Gluegarb Infotech
+        </p>
+        <p class="text-xs font-mono tracking-wide text-amber-200 mt-1.5">
+          Clean Energy · Brighter Future · Odisha
+        </p>
+
+        <button
+          type="button"
+          data-preloader-skip
+          class="mt-6 px-4 py-1.5 text-xs font-medium text-white/85 border border-white/25 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          Enter Portal &rarr;
+        </button>
+      </div>
+    </div>
+
     <!-- Top Utility Bar -->
     <div class="bg-navy-deep text-white text-xs border-b border-white/10">
       <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
@@ -47,6 +107,16 @@
             </svg>
             <span>Rasulgarh, Bhubaneswar, Odisha, 751010</span>
           </span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            data-replay-preloader
+            class="text-[11px] font-medium text-amber-200 hover:text-white underline underline-offset-2 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            Replay Solar Opening
+          </button>
         </div>
       </div>
     </div>
@@ -182,6 +252,8 @@
             src="./src/assets/images/hero_solar_house_1796410008410.jpg"
             alt="Modern solar-powered home bathed in sunshine with rooftop photovoltaic arrays"
             referrerPolicy="no-referrer"
+            decoding="async"
+            fetchpriority="high"
             data-fallback-img
             class="w-full h-full object-cover object-center [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.45)_16%,black_32%)] transition-opacity duration-500"
           />
@@ -382,6 +454,8 @@
                 src="./src/assets/images/service_residential_solar_1796410008794.jpg"
                 alt="Residential rooftop fitted with blue photovoltaic solar panel arrays"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 data-fallback-img
                 class="w-full h-full object-cover"
               />
@@ -416,6 +490,8 @@
                 src="./src/assets/images/service_commercial_solar_1796410007971.jpg"
                 alt="Modern glass commercial office building with rooftop solar installation"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 data-fallback-img
                 class="w-full h-full object-cover"
               />
@@ -451,6 +527,8 @@
                 src="./src/assets/images/service_solar_epc_1796410008373.jpg"
                 alt="Large ground-mounted solar EPC installation rows in bright daylight"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 data-fallback-img
                 class="w-full h-full object-cover"
               />
@@ -485,6 +563,8 @@
                 src="./src/assets/images/service_solar_battery_1796410009194.jpg"
                 alt="Modular white and slate lithium solar battery energy storage cabinets"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 data-fallback-img
                 class="w-full h-full object-cover"
               />
@@ -527,6 +607,8 @@
                   src="./src/assets/images/about_solar_field_1796410008934.jpg"
                   alt="Glossy blue monocrystalline solar panels mounted in a sunlit green field"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   data-fallback-img
                   class="w-full h-full object-cover"
                 />
@@ -716,6 +798,8 @@
                   src="./src/assets/images/service_residential_solar_1796410008794.jpg"
                   alt="Patia Rooftop 5.5 kW Solar Installation"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   data-fallback-img
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -732,6 +816,8 @@
                   src="./src/assets/images/service_solar_epc_1796410008373.jpg"
                   alt="Khordha 500 kW Solar Park EPC"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   data-fallback-img
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -748,6 +834,8 @@
                   src="./src/assets/images/service_commercial_solar_1796410007971.jpg"
                   alt="Mancheswar 120 kW Commercial Array"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   data-fallback-img
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -764,6 +852,8 @@
                   src="./src/assets/images/hero_solar_house_1796410008410.jpg"
                   alt="Puri Marine Drive Eco-Resort 45 kW Solar"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   data-fallback-img
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />

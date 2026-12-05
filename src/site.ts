@@ -158,6 +158,60 @@ const TESTIMONIALS: TestimonialItem[] = [
   }
 ];
 
+function initSolarPreloader(): void {
+  const preloader = document.querySelector<HTMLElement>('[data-solar-preloader]');
+  const replayBtns = document.querySelectorAll<HTMLButtonElement>('[data-replay-preloader]');
+  const skipBtn = document.querySelector<HTMLButtonElement>('[data-preloader-skip]');
+
+  if (!preloader) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    preloader.classList.add('is-done');
+    return;
+  }
+
+  let openTimer: number | undefined;
+  let doneTimer: number | undefined;
+
+  const finishPreloader = () => {
+    window.clearTimeout(openTimer);
+    window.clearTimeout(doneTimer);
+    preloader.classList.add('is-opening');
+    doneTimer = window.setTimeout(() => {
+      preloader.classList.add('is-done');
+      document.body.classList.remove('overflow-hidden');
+    }, 620);
+  };
+
+  const runSequence = () => {
+    window.clearTimeout(openTimer);
+    window.clearTimeout(doneTimer);
+    preloader.style.animation = 'none';
+    preloader.classList.remove('is-done', 'is-opening');
+    document.body.classList.add('overflow-hidden');
+
+    openTimer = window.setTimeout(() => {
+      preloader.classList.add('is-opening');
+    }, 850);
+
+    doneTimer = window.setTimeout(() => {
+      preloader.classList.add('is-done');
+      document.body.classList.remove('overflow-hidden');
+    }, 1550);
+  };
+
+  runSequence();
+
+  skipBtn?.addEventListener('click', finishPreloader);
+  replayBtns.forEach((btn) => btn.addEventListener('click', runSequence));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !preloader.classList.contains('is-done')) {
+      finishPreloader();
+    }
+  });
+}
+
 function initMobileMenu(): void {
   const toggleBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-toggle]');
   const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
@@ -259,12 +313,17 @@ function initOverviewModal(): void {
   let rafId: number | undefined;
   let lastTimestamp = 0;
 
-  const stageImages: HTMLImageElement[] = WALKTHROUGH_STAGES.map((stage) => {
-    const img = new Image();
-    img.referrerPolicy = 'no-referrer';
-    img.src = stage.image;
-    return img;
-  });
+  let stageImages: HTMLImageElement[] = [];
+
+  const ensureStageImages = () => {
+    if (stageImages.length > 0) return;
+    stageImages = WALKTHROUGH_STAGES.map((stage) => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = stage.image;
+      return img;
+    });
+  };
 
   const formatTime = (sec: number): string => {
     const clamped = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
@@ -522,6 +581,7 @@ function initOverviewModal(): void {
   };
 
   trigger.addEventListener('click', () => {
+    ensureStageImages();
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
     currentTime = 0;
@@ -1271,6 +1331,7 @@ function initBackToTop(): void {
 
 document.addEventListener('DOMContentLoaded', () => {
   initImageFallbacks();
+  initSolarPreloader();
   initHeroSlider();
   initQuotePopupModal();
   initMobileMenu();
